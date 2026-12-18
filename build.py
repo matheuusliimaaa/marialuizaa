@@ -24,7 +24,7 @@ def build():
         cover = next((f'img/{slug}/capa.{ext}' for ext in ['webp', 'jpg', 'jpeg', 'png']
                       if (ROOT / f'img/{slug}/capa.{ext}').is_file()), None)
         media = f'<img src="{cover}" alt="{esc(title)}">' if cover else ''
-        cards += f'<a class="age-card" href="{slug}/index.html"><div class="age-media">{media}</div><div class="age-body"><h2>{esc(title)}</h2></div></a>'
+        card_class = 'age-card-girl' if slug in ('nina-hasta-5', 'aniversario-nina') else 'age-card-boy'\n        cards += f'<a class="age-card {card_class}" href="{slug}/index.html"><div class="age-media">{media}</div><div class="age-body"><h2>{esc(title)}</h2></div></a>'
     (ROOT / 'index.html').write_text(
         page('Sesiones y cumpleaños',
              '<section class="hero"><h1>Retratos que nacen con tu bebé</h1><p>Elige el catálogo que deseas descubrir.</p></section>'
